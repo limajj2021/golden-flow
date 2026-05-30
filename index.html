@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>金色流沙錢流白板</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="toolbar" aria-label="工具列">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>錢流白板</h1>
+            <p>Golden Flow MVP</p>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-button profit" id="addProfit" type="button">
+            <span>+</span>
+            賺錢
+          </button>
+          <button class="tool-button loss" id="addLoss" type="button">
+            <span>-</span>
+            流失
+          </button>
+          <button class="tool-button neutral" id="addNeutral" type="button">
+            <span>=</span>
+            中性
+          </button>
+        </div>
+
+        <div class="tool-group">
+          <button class="tool-button" id="deleteSelected" type="button">刪除</button>
+          <button class="tool-button" id="resetBoard" type="button">重設</button>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="topbar">
+          <div class="summary-pill profit">
+            <span>總賺錢</span>
+            <strong id="profitTotal">$0</strong>
+          </div>
+          <div class="summary-pill loss">
+            <span>總流失</span>
+            <strong id="lossTotal">$0</strong>
+          </div>
+          <div class="summary-pill net">
+            <span>淨金額</span>
+            <strong id="netTotal">$0</strong>
+          </div>
+        </div>
+
+        <div class="board" id="board">
+          <div class="board-empty" id="boardEmpty">
+            <h2>從空白開始</h2>
+            <p>從左側新增賺錢、流失或中性節點，再用節點右側金點連出金色流沙。</p>
+          </div>
+          <div class="stage" id="stage">
+            <svg class="edge-layer" id="edgeLayer" width="3200" height="2200" viewBox="0 0 3200 2200">
+              <defs>
+                <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    type="matrix"
+                    values="1 0 0 0 0.95  0 0.76 0 0 0.48  0 0 0.25 0 0.05  0 0 0 0.85 0"
+                    result="glow"
+                  />
+                  <feMerge>
+                    <feMergeNode in="glow" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <marker
+                  id="arrowGold"
+                  markerWidth="12"
+                  markerHeight="12"
+                  refX="9"
+                  refY="6"
+                  orient="auto"
+                  markerUnits="userSpaceOnUse"
+                >
+                  <path d="M 0 1 L 10 6 L 0 11 z" fill="#d69b1d"></path>
+                </marker>
+              </defs>
+            </svg>
+            <div class="node-layer" id="nodeLayer"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="編輯面板">
+        <header>
+          <span id="selectionKicker">目前選取</span>
+          <h2 id="selectionTitle">沒有選取</h2>
+        </header>
+
+        <div class="empty-panel" id="emptyPanel">
+          <p>選取節點或連線後可編輯。</p>
+        </div>
+
+        <form class="edit-form hidden" id="nodeForm">
+          <label>
+            名稱
+            <input id="nodeLabel" type="text" autocomplete="off" />
+          </label>
+          <label>
+            類型
+            <select id="nodeType">
+              <option value="profit">賺錢</option>
+              <option value="loss">流失</option>
+              <option value="neutral">中性</option>
+            </select>
+          </label>
+          <label>
+            金額
+            <input id="nodeAmount" type="number" step="1000" />
+          </label>
+        </form>
+
+        <form class="edit-form hidden" id="edgeForm">
+          <label>
+            連線金額
+            <input id="edgeAmount" type="number" step="1000" />
+          </label>
+        </form>
+
+        <div class="connect-state" id="connectState">點節點右側金點，再點目標節點。</div>
+      </aside>
+    </main>
+
+    <form class="quick-menu hidden" id="quickMenu">
+      <div class="quick-menu-head">
+        <span id="quickMenuKicker">參數</span>
+        <button id="quickMenuClose" type="button" aria-label="關閉">×</button>
+      </div>
+      <label class="quick-node-field">
+        名稱
+        <input id="quickLabel" type="text" autocomplete="off" />
+      </label>
+      <label class="quick-node-field">
+        類型
+        <select id="quickType">
+          <option value="profit">賺錢</option>
+          <option value="loss">流失</option>
+          <option value="neutral">中性</option>
+        </select>
+      </label>
+      <label>
+        金額
+        <input id="quickAmount" type="number" step="1000" />
+      </label>
+    </form>
+
+    <script src="app.js"></script>
+  </body>
+</html>
